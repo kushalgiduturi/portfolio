@@ -29,13 +29,6 @@ const projectsData = [
     link: "https://github.com/kushalgiduturi"
   },
   {
-    title: "Noise Denoiser",
-    category: "Signal Processing",
-    description: "Signal-processing pipeline that removes unwanted noise from audio while preserving speech clarity using FFT-based filtering.",
-    tags: ["Python", "NumPy", "SciPy", "FFT"],
-    link: "https://github.com/kushalgiduturi"
-  },
-  {
     title: "PQ-SSE Desktop",
     category: "Post-Quantum Cryptography",
     description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
