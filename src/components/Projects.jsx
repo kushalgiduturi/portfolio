@@ -48,6 +48,13 @@ const projectsData = [
     description: "Hackathon project that reads a complaint, identifies the issue and urgency, flags duplicates and recommends a department, with a human reviewer making the final call.",
     tags: ["AI", "NLP", "Web App", "Render"],
     link: "https://triage-ai-g8f8.onrender.com"
+  },
+  {
+    title: "SecAuc",
+    category: "Security Audit Platform",
+    description: "Web platform that brings web application and code security scanners into one interface and turns the findings into audit-style reports with OWASP and ISO references and fix suggestions.",
+    tags: ["Security", "OWASP", "ISO 27001", "Web App"],
+    link: "https://secauc.pages.dev/"
   }
 ];
 
@@ -173,7 +180,9 @@ const Projects = () => {
       const getGridPos = (index) => {
         // Centered grid: 3 columns on wide screens, 2 otherwise
         const row = Math.floor(index / gridCols);
-        const col = index % gridCols;
+        const lastRowCount = projectsData.length % gridCols || gridCols;
+        const shift = row === gridRows - 1 ? (gridCols - lastRowCount) / 2 : 0;
+        const col = (index % gridCols) + shift;
         return { row, col };
       };
 
