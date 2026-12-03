@@ -8,6 +8,22 @@ gsap.registerPlugin(ScrollTrigger);
 // Authentic Project Data based on Kushal's engineering portfolio
 const projectsData = [
   {
+    title: "SecAuc",
+    category: "Security Audit Platform",
+    description: "Web platform that brings web application and code security scanners into one interface and turns the findings into audit-style reports with OWASP and ISO references and fix suggestions.",
+    tags: ["Security", "OWASP", "ISO 27001", "Web App"],
+    repo: "https://github.com/kushalgiduturi/secauc",
+    link: "https://secauc.pages.dev/"
+  },
+  {
+    title: "PQ-SSE Desktop",
+    category: "Post-Quantum Cryptography",
+    description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
+    tags: ["ML-KEM", "SSE", "CUDA", "Desktop"],
+    repo: "https://github.com/kushalgiduturi/pq-sse-desktop",
+    link: "https://kushalgiduturi.github.io/pq-sse-desktop/"
+  },
+  {
     title: "Zero-Day Cyberattack Detection",
     category: "AI & Network Security",
     description: "IEEE-backed Deep RL system for zero-day cyberattack detection evaluated across 5 benchmark datasets.",
@@ -22,35 +38,12 @@ const projectsData = [
     link: "#/case-study/hastra"
   },
   {
-    title: "Smart Posture Corrector",
-    category: "Embedded Systems",
-    description: "Real-time posture monitoring system using accelerometer/gyroscope sensing and microcontroller-based processing to prevent back and neck strain.",
-    tags: ["Python", "Arduino", "MPU6050"],
-    link: "https://github.com/kushalgiduturi"
-  },
-  {
-    title: "PQ-SSE Desktop",
-    category: "Post-Quantum Cryptography",
-    description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
-    tags: ["ML-KEM", "SSE", "CUDA", "Desktop"],
-    repo: "https://github.com/kushalgiduturi/pq-sse-desktop",
-    link: "https://kushalgiduturi.github.io/pq-sse-desktop/"
-  },
-  {
     title: "TriageAI",
     category: "AI Complaint Triage",
     description: "Hackathon project that reads a complaint, identifies the issue and urgency, flags duplicates and recommends a department, with a human reviewer making the final call.",
     tags: ["AI", "NLP", "Web App", "Render"],
     repo: "https://github.com/kushalgiduturi/triage-ai",
     link: "https://triage-ai-g8f8.onrender.com"
-  },
-  {
-    title: "SecAuc",
-    category: "Security Audit Platform",
-    description: "Web platform that brings web application and code security scanners into one interface and turns the findings into audit-style reports with OWASP and ISO references and fix suggestions.",
-    tags: ["Security", "OWASP", "ISO 27001", "Web App"],
-    repo: "https://github.com/kushalgiduturi/secauc",
-    link: "https://secauc.pages.dev/"
   }
 ];
 
