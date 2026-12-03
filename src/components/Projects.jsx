@@ -40,6 +40,7 @@ const projectsData = [
     category: "Post-Quantum Cryptography",
     description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
     tags: ["ML-KEM", "SSE", "CUDA", "Desktop"],
+    repo: "https://github.com/kushalgiduturi/pq-sse-desktop",
     link: "https://kushalgiduturi.github.io/pq-sse-desktop/"
   },
   {
@@ -47,6 +48,7 @@ const projectsData = [
     category: "AI Complaint Triage",
     description: "Hackathon project that reads a complaint, identifies the issue and urgency, flags duplicates and recommends a department, with a human reviewer making the final call.",
     tags: ["AI", "NLP", "Web App", "Render"],
+    repo: "https://github.com/kushalgiduturi/triage-ai",
     link: "https://triage-ai-g8f8.onrender.com"
   },
   {
@@ -54,11 +56,18 @@ const projectsData = [
     category: "Security Audit Platform",
     description: "Web platform that brings web application and code security scanners into one interface and turns the findings into audit-style reports with OWASP and ISO references and fix suggestions.",
     tags: ["Security", "OWASP", "ISO 27001", "Web App"],
+    repo: "https://github.com/kushalgiduturi/secauc",
     link: "https://secauc.pages.dev/"
   }
 ];
 
 const isExternal = (link) => /^https?:/.test(link);
+
+const openRepo = (url) => (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  window.open(url, '_blank', 'noopener,noreferrer');
+};
 
 const Projects = () => {
   const containerRef = useRef(null);
@@ -401,6 +410,17 @@ const Projects = () => {
 
                 {/* Bottom Tech Tags */}
                 <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                  {project.repo && (
+                    <span
+                      role="link"
+                      tabIndex={0}
+                      onClick={openRepo(project.repo)}
+                      onKeyDown={(e) => e.key === 'Enter' && openRepo(project.repo)(e)}
+                      className="text-[10px] font-mono font-bold text-red-400 border border-red-500/50 px-2 py-0.5 rounded hover:bg-red-600/20 hover:text-white transition-colors cursor-pointer"
+                    >
+                      GitHub &#8599;
+                    </span>
+                  )}
                   {project.tags.map((tag, tIdx) => (
                     <span key={tIdx} className="text-[10px] font-mono text-white/70 bg-white/5 px-2 py-0.5 rounded group-hover:border-red-600/30 transition-colors">
                       {tag}
@@ -455,6 +475,17 @@ const Projects = () => {
                 <p className="text-xs text-white/70 font-light line-clamp-2">{project.description}</p>
               </div>
               <div className="flex flex-wrap gap-1 pt-2 border-t border-white/10">
+                {project.repo && (
+                  <span
+                    role="link"
+                    tabIndex={0}
+                    onClick={openRepo(project.repo)}
+                    onKeyDown={(e) => e.key === 'Enter' && openRepo(project.repo)(e)}
+                    className="text-[10px] font-mono font-bold text-red-400 border border-red-500/50 px-2 py-0.5 rounded hover:bg-red-600/20 hover:text-white transition-colors cursor-pointer"
+                  >
+                    GitHub &#8599;
+                  </span>
+                )}
                 {project.tags.slice(0, 3).map((tag, tIdx) => (
                   <span key={tIdx} className="text-[10px] font-mono text-white/60 bg-white/5 px-2 py-0.5 rounded">
                     {tag}
