@@ -1,3 +1,4 @@
+import { newStudies } from './newStudies';
 import heroShot from '../assets/hastra/hero.png';
 import ringsLogo from '../assets/hastra/hastra-rings-logo.svg';
 
@@ -5,6 +6,7 @@ import ringsLogo from '../assets/hastra/hastra-rings-logo.svg';
 export const LIVE_URL = 'https://hastra.onrender.com/';
 
 export const caseStudies = [
+  ...newStudies,
   {
     slug: 'hastra',
     eyebrow: 'Case Study · Full-Stack Security Platform',

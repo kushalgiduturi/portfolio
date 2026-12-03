@@ -77,7 +77,7 @@ const CaseStudy = ({ slug }) => {
   if (!study) return null;
   let n = 0;
   const num = () => String(++n).padStart(2, '0');
-  const totalControls = study.security.groups.reduce((a, g) => a + g.items.length, 0);
+  const totalControls = study.security ? study.security.groups.reduce((a, g) => a + g.items.length, 0) : 0;
 
   return (
     <div className="bg-[#050505] text-white min-h-screen relative overflow-x-clip select-text">
@@ -113,10 +113,22 @@ const CaseStudy = ({ slug }) => {
             ))}
           </Reveal>
 
-          <Reveal><LiveButton url={study.liveUrl} /></Reveal>
+          <Reveal className="flex flex-wrap items-center gap-3">
+            <LiveButton url={study.liveUrl} />
+            {study.repoUrl && (
+              <a
+                href={study.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/25 text-white font-bold text-xs uppercase tracking-widest rounded hover:border-red-600 hover:text-red-400 transition-all duration-300"
+              >
+                View on GitHub
+              </a>
+            )}
+          </Reveal>
 
           <Reveal>
-            <img src={study.banner} alt={`${study.title} cover`} className="w-full rounded-3xl border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.8)]" />
+            <img src={study.banner} alt={`${study.title} cover`} className="w-full max-h-[620px] object-cover object-top rounded-3xl border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.8)]" />
           </Reveal>
         </section>
 
@@ -144,23 +156,60 @@ const CaseStudy = ({ slug }) => {
           </ol>
         </Reveal>
 
+{study.tracks && (
         <Reveal className="space-y-6">
           <SectionTitle index={num()}>{study.tracks.title}</SectionTitle>
           <p className="max-w-3xl text-sm md:text-base text-white/80 font-light leading-relaxed">{study.tracks.intro}</p>
           <ItemGrid items={study.tracks.items} />
         </Reveal>
+        )}
 
+{study.features && (
         <Reveal className="space-y-6">
           <SectionTitle index={num()}>{study.features.title}</SectionTitle>
           <ItemGrid items={study.features.items} />
         </Reveal>
+        )}
 
+{study.labs && (
         <Reveal className="space-y-6">
           <SectionTitle index={num()}>{study.labs.title}</SectionTitle>
           <p className="max-w-3xl text-sm md:text-base text-white/80 font-light leading-relaxed">{study.labs.intro}</p>
           <ItemGrid items={study.labs.items} cols="md:grid-cols-3" />
         </Reveal>
+        )}
 
+        {study.pages && (
+          <Reveal className="space-y-8">
+            <SectionTitle index={num()}>{study.pages.title}</SectionTitle>
+            <p className="max-w-3xl text-sm md:text-base text-white/80 font-light leading-relaxed">{study.pages.intro}</p>
+            <div className="space-y-12">
+              {study.pages.items.map((pg, i) => (
+                <figure key={pg.caption} className="space-y-4">
+                  <figcaption className="space-y-2 max-w-3xl">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono font-bold text-red-500">{String(i + 1).padStart(2, '0')}</span>
+                      <div className="text-sm md:text-base font-bold text-white">{pg.caption}</div>
+                    </div>
+                    <p className="text-sm text-white/70 font-light leading-relaxed">{pg.text}</p>
+                  </figcaption>
+                  <div className="rounded-2xl border border-white/10 bg-[#0b0b0b] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.7)]">
+                    <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-[#141414]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-red-600/80"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                    </div>
+                    <div className="max-h-[560px] overflow-y-auto">
+                      <img src={pg.src} alt={pg.caption} loading="lazy" className="w-full block" />
+                    </div>
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
+{study.architecture && (
         <Reveal className="space-y-6">
           <SectionTitle index={num()}>{study.architecture.title}</SectionTitle>
           <div className="space-y-4 max-w-3xl text-sm md:text-base text-white/80 font-light leading-relaxed">
@@ -172,8 +221,10 @@ const CaseStudy = ({ slug }) => {
             ))}
           </div>
         </Reveal>
+        )}
 
         {/* Security */}
+{study.security && (
         <section className="space-y-8" id="security">
           <Reveal className="space-y-4">
             <SectionTitle index={num()}>{study.security.title}</SectionTitle>
@@ -192,7 +243,9 @@ const CaseStudy = ({ slug }) => {
             </Reveal>
           ))}
         </section>
+        )}
 
+{study.gallery && (
         <Reveal className="space-y-6">
           <SectionTitle index={num()}>{study.gallery.title}</SectionTitle>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -207,16 +260,17 @@ const CaseStudy = ({ slug }) => {
             ))}
           </div>
         </Reveal>
+        )}
 
         <Reveal className="space-y-6">
-          <SectionTitle index={num()}>Key learnings</SectionTitle>
+          <SectionTitle index={num()}>{study.learningsTitle || 'Key learnings'}</SectionTitle>
           <Card><Bullets items={study.learnings} /></Card>
         </Reveal>
 
         <Reveal className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-8 md:p-10 rounded-3xl border border-white/10 bg-gradient-to-br from-red-600/15 via-[#141414] to-[#0a0a0a]">
           <div className="space-y-1">
             <div className="text-xs font-mono uppercase tracking-widest text-white/50">See it running</div>
-            <div className="text-2xl md:text-4xl font-black tracking-tight text-white">hastra.onrender.com</div>
+            <div className="text-2xl md:text-4xl font-black tracking-tight text-white">{study.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</div>
           </div>
           <LiveButton url={study.liveUrl} />
         </Reveal>

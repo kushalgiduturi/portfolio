@@ -13,7 +13,7 @@ const projectsData = [
     description: "Web platform that brings web application and code security scanners into one interface and turns the findings into audit-style reports with OWASP and ISO references and fix suggestions.",
     tags: ["Security", "OWASP", "ISO 27001", "Web App"],
     repo: "https://github.com/kushalgiduturi/secauc",
-    link: "https://secauc.pages.dev/"
+    link: "#/case-study/secauc"
   },
   {
     title: "PQ-SSE Desktop",
@@ -21,7 +21,7 @@ const projectsData = [
     description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
     tags: ["ML-KEM", "SSE", "CUDA", "Desktop"],
     repo: "https://github.com/kushalgiduturi/pq-sse-desktop",
-    link: "https://kushalgiduturi.github.io/pq-sse-desktop/"
+    link: "#/case-study/pq-sse-desktop"
   },
   {
     title: "Zero-Day Cyberattack Detection",
@@ -43,7 +43,7 @@ const projectsData = [
     description: "Hackathon project that reads a complaint, identifies the issue and urgency, flags duplicates and recommends a department, with a human reviewer making the final call.",
     tags: ["AI", "NLP", "Web App", "Render"],
     repo: "https://github.com/kushalgiduturi/triage-ai",
-    link: "https://triage-ai-g8f8.onrender.com"
+    link: "#/case-study/triage-ai"
   }
 ];
 
