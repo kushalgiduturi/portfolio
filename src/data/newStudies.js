@@ -1,5 +1,10 @@
 import secaucLogin from '../assets/cases/secauc/login.webp';
 import secaucTrust from '../assets/cases/secauc/trust.webp';
+import secaucRepCover from '../assets/cases/secauc/report-cover.webp';
+import secaucRepFindings from '../assets/cases/secauc/report-findings.webp';
+import secaucRepStandards from '../assets/cases/secauc/report-standards.webp';
+import secaucRepDetail from '../assets/cases/secauc/report-detail.webp';
+import secaucRepFix from '../assets/cases/secauc/report-remediation.webp';
 
 import pqHome from '../assets/cases/pq-sse/index.webp';
 import pqFeatures from '../assets/cases/pq-sse/features.webp';
@@ -83,12 +88,17 @@ export const newStudies = [
       ],
     },
     pages: {
-      title: 'Every public page',
+      title: 'Pages and the report',
       intro:
-        'The scan dashboard sits behind sign-in, so it is not shown here. These are the two pages anyone can open on the live site.',
+        'The scan dashboard sits behind sign-in, so it is not shown here. The first two pages are open to anyone on the live site. The rest are sections of the report SecAuc generates, shown for the project\'s own sample app so no client data appears.',
       items: [
         { src: secaucLogin, caption: 'Sign in', text: 'The entry page. It offers e-mail and password, GitHub or Google, a link to create an account, and a clear link to the Trust and privacy page before any code is ever uploaded.' },
         { src: secaucTrust, caption: 'Trust and privacy', text: 'Explains in plain words how data moves, from the browser to the encrypted memory-only copy, the sandboxed scanners and the teardown with a signed receipt. It also lists what is kept, what is not kept, how retention works, how to verify a deletion receipt and the limits the platform admits to.' },
+        { src: secaucRepCover, caption: 'Report: cover and executive summary', text: 'The audit-style report SecAuc produces, shown here for the project\'s own deliberately vulnerable sample app, never a client. It opens with the scope, the scan period and a handling note, then an overall risk rating, a count of issues by severity, how many were seen on the live site and how many are potential, and the most important findings.' },
+        { src: secaucRepFindings, caption: 'Report: findings summary', text: 'Findings grouped by severity, by OWASP Top 10:2025 category and by tool, so a reader sees both how bad things are and where they come from.' },
+        { src: secaucRepStandards, caption: 'Report: standards mapping', text: 'Findings relevant to each standard, never a pass or fail. Tables show ASVS 5.0 requirements by level with how many were checked by automation, how many have relevant findings and how many were not tested, and each link is labeled curated or derived.' },
+        { src: secaucRepDetail, caption: 'Report: a detailed finding', text: 'Every finding gets its own entry: severity, confidence, CVSS, CWE and CVE, the OWASP, ASVS and ISO 27001 Annex A references, where it was found, which tools reported it, a description, the impact, a short-term and long-term fix, and how to verify the fix.' },
+        { src: secaucRepFix, caption: 'Report: remediation priorities', text: 'A ranked list of what to fix first, followed by strategic recommendations, the limits of automated scanning and the appendices.' },
       ],
     },
     architecture: {
