@@ -34,6 +34,20 @@ const projectsData = [
     description: "Signal-processing pipeline that removes unwanted noise from audio while preserving speech clarity using FFT-based filtering.",
     tags: ["Python", "NumPy", "SciPy", "FFT"],
     link: "https://github.com/kushalgiduturi"
+  },
+  {
+    title: "PQ-SSE Desktop",
+    category: "Post-Quantum Cryptography",
+    description: "Windows desktop app for multi-user, dynamic and verifiable searchable encryption built on ML-KEM, with GPU-accelerated crypto batches and a beginner-friendly Learn Mode.",
+    tags: ["ML-KEM", "SSE", "CUDA", "Desktop"],
+    link: "https://kushalgiduturi.github.io/pq-sse-desktop/"
+  },
+  {
+    title: "TriageAI",
+    category: "AI Complaint Triage",
+    description: "Hackathon project that reads a complaint, identifies the issue and urgency, flags duplicates and recommends a department, with a human reviewer making the final call.",
+    tags: ["AI", "NLP", "Web App", "Render"],
+    link: "https://triage-ai-g8f8.onrender.com"
   }
 ];
 
@@ -154,10 +168,12 @@ const Projects = () => {
       });
       gsap.set(folderFrontRef.current, { transformOrigin: "bottom center" });
       
+      const gridCols = window.innerWidth >= 1200 ? 3 : 2;
+      const gridRows = Math.ceil(projectsData.length / gridCols);
       const getGridPos = (index) => {
-        // 2x2 grid layout for a 4-project set
-        const row = Math.floor(index / 2);
-        const col = index % 2;
+        // Centered grid: 3 columns on wide screens, 2 otherwise
+        const row = Math.floor(index / gridCols);
+        const col = index % gridCols;
         return { row, col };
       };
 
@@ -230,13 +246,13 @@ const Projects = () => {
               const w = Math.max(...cardsRef.current.map(c => c?.offsetWidth || 0)) || 360;
               const gap = 40;
               const { col } = getGridPos(i);
-              return (col - 0.5) * (w + gap);
+              return (col - (gridCols - 1) / 2) * (w + gap);
             },
             y: (i) => {
               const h = Math.max(...cardsRef.current.map(c => c?.offsetHeight || 0)) || 240;
               const gap = 40;
               const { row } = getGridPos(i);
-              return (row - 0.5) * (h + gap);
+              return (row - (gridRows - 1) / 2) * (h + gap);
             },
             rotation: () => gsap.utils.random(-3, 3),
             scale: 1,
