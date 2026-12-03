@@ -1,4 +1,5 @@
 import { newStudies } from './newStudies';
+import { hastraPages } from './hastraPages';
 import heroShot from '../assets/hastra/hero.png';
 import ringsLogo from '../assets/hastra/hastra-rings-logo.svg';
 
@@ -161,6 +162,7 @@ export const caseStudies = [
         },
       ],
     },
+    pages: hastraPages,
     gallery: {
       title: 'Visuals',
       items: [

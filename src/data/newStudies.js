@@ -12,6 +12,13 @@ import pqAppLight from '../assets/cases/pq-sse/app-light-workspace-alice.webp';
 import pqAppDark from '../assets/cases/pq-sse/app-dark-workspace-alice.webp';
 import pqAppEncrypt from '../assets/cases/pq-sse/app-dark-inspector-encrypt.webp';
 import pqAppSearch from '../assets/cases/pq-sse/app-light-inspector-search.webp';
+import pqJourney from '../assets/cases/pq-sse/app-journey.webp';
+import pqStage from '../assets/cases/pq-sse/app-stage.webp';
+import pqOwner from '../assets/cases/pq-sse/app-workspace-owner.webp';
+import pqReceiver from '../assets/cases/pq-sse/app-workspace-receiver.webp';
+import pqCloud from '../assets/cases/pq-sse/app-workspace-cloud.webp';
+import pqLab from '../assets/cases/pq-sse/app-security-lab.webp';
+import pqInsights from '../assets/cases/pq-sse/app-insights.webp';
 
 import triQueue from '../assets/cases/triageai/queue.webp';
 import triSubmit from '../assets/cases/triageai/submit.webp';
@@ -165,7 +172,7 @@ export const newStudies = [
     pages: {
       title: 'Every page of the site and the app',
       intro:
-        'The project has its own website that explains what the app does, how to install it and where its limits are. These are all seven pages, followed by the real app screens shown on the site.',
+        'The project has its own website that explains what the app does, how to install it and where its limits are. These are all seven pages, followed by every main screen of the app.',
       items: [
         { src: pqHome, caption: 'Home', text: 'States plainly what the app does, who it is for and who it is not for, with the download button, the feature overview, the five search steps and the measured numbers.' },
         { src: pqFeatures, caption: 'Features', text: 'Every feature grouped by task: protect and share, search and verify, change and revoke, learn and inspect, test and attack, measure, and run and manage. Each one says where to find it in the app, what the server sees, its limits and which test covers it.' },
@@ -174,9 +181,16 @@ export const newStudies = [
         { src: pqDownload, caption: 'Download', text: 'The Windows installers, with the version, the release date and a note that the installers are not code signed, so Windows shows a warning first.' },
         { src: pqInstall, caption: 'Install', text: 'How to install and start the app on Windows.' },
         { src: pqNotes, caption: 'Release notes', text: 'The version history, with the current release 0.2.0 from 2026-11-19.' },
-        { src: pqAppLight, caption: 'App: Workspace, light theme', text: 'The Workspace screen as the data owner: keys unlocked, four documents in the group Finance and the fields to add another. A bar at the top says in one sentence what just happened.' },
+        { src: pqJourney, caption: 'App: Journey', text: 'A guided lesson of 13 short steps that runs the real system in a practice area, so your own data is never touched. Here it is step 10 of 13, Alice adds and deletes a document. The left side explains the step and offers Run this step for me, Let me try and Check my work. The right side, What just happened, explains the result and why the cloud cannot link the new entries to earlier searches (forward privacy).' },
+        { src: pqStage, caption: 'App: Stage', text: 'Shows what each party holds and what moved between them: Alice the data owner with her Finance and Medical groups, the cloud as rented storage that is not trusted, with its 8 locked documents and 103 index entries shown as real stored bytes, and Bob the doctor who may search Finance. Tabs switch the lens to what Alice, Bob or the cloud sees, and Play the story for me replays every step.' },
+        { src: pqOwner, caption: 'App: Workspace as the data owner', text: 'Alice\'s workspace. Her keys are unlocked, her documents are listed by group with Edit and Delete beside each one, and a form locks and uploads a new document. The people list on the left switches between Alice, Bob and the cloud.' },
+        { src: pqReceiver, caption: 'App: Workspace as a receiver', text: 'Bob\'s workspace. He fetches his mailbox to collect the access pass, searches for the word invoice in Finance and sees the 3 matching documents. The Verify card lists the 8 checks run on the answer: state signature, segments complete, older segments final, freshness, no rollback, response signature, completeness and hash chain.' },
+        { src: pqCloud, caption: 'App: Workspace as the cloud server', text: 'The cloud\'s workspace shows the server running on this computer only, and what it stores: locked documents and index entries as real encrypted bytes, as address and value pairs. It is a clear view of how little the server can learn.' },
+        { src: pqLab, caption: 'App: Security Lab', text: 'Pick an attack and it runs for real on a throwaway copy of the system: drop, modify, reorder or truncate a result, substitute a document, replay, forge or roll back an update. Here Modify a result was caught by the hash chain check in Bob\'s Verify step, and the screen explains what would have happened without the protection.' },
+        { src: pqInsights, caption: 'App: Insights', text: 'Measurements and settings. With 10,000 index entries the GPU computed the secret addresses faster than the CPU, but the whole index build was not faster in that run, and the page says so plainly. It also has the engine, appearance and data folder settings.' },
+        { src: pqAppLight, caption: 'App: Workspace, light theme', text: 'The Workspace screen in the light theme as the data owner: keys unlocked, four documents in the group Finance and the fields to add another. A bar at the top says in one sentence what just happened.' },
         { src: pqAppDark, caption: 'App: Workspace, dark theme', text: 'The same Workspace screen in the dark theme.' },
-        { src: pqAppEncrypt, caption: 'App: Stage screen, BuildIndex step', text: 'The Stage screen shows what the data owner, the cloud server and a receiver each hold, with a lens to see it as each party sees it. The inspector on the right replays the BuildIndex step: each document is encrypted with AES-256-GCM and every word gets a secret address, with tabs for In plain words, What moved, Under the hood and Why it is safe.' },
+        { src: pqAppEncrypt, caption: 'App: Stage screen, BuildIndex step', text: 'The inspector on the right replays the BuildIndex step: each document is encrypted with AES-256-GCM and every word gets a secret address, with tabs for In plain words, What moved, Under the hood and Why it is safe.' },
         { src: pqAppSearch, caption: 'App: Stage screen, Search step', text: 'The same screen in the light theme, replaying a search. The cloud checks that Receiver A may ask about Finance, fetches 2 scrambled entries and stamps its answer with a signature, and the top bar confirms that all 8 checks passed and 3 documents match.' },
       ],
     },
