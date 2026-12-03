@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import pictureImg from '../assets/Portfolio/picture.png';
 import resumePdf from '../assets/resume/Kushal_Giduturi_Resume.pdf';
@@ -9,6 +10,19 @@ const Hero = () => {
   const glareRef = useRef(null);
   const spotlightRef = useRef(null);
   const contentRef = useRef(null);
+  const [showResume, setShowResume] = useState(false);
+
+  useEffect(() => {
+    if (!showResume) return;
+    const onKey = (e) => { if (e.key === 'Escape') setShowResume(false); };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showResume]);
 
   const developerRoles = [
     'FEATURE FILM • CYBERSECURITY ENGINEER',
@@ -201,6 +215,7 @@ const Hero = () => {
                 href={resumePdf}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => { e.preventDefault(); setShowResume(true); }}
                 className="px-6 py-3.5 bg-neutral-900/80 text-white border border-white/20 font-bold text-xs uppercase tracking-widest rounded hover:bg-red-600 hover:border-red-600 transition-all duration-300 shadow-xl backdrop-blur-md flex items-center gap-2 hover:scale-105 active:scale-95"
               >
                 <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
@@ -279,6 +294,31 @@ const Hero = () => {
           Hire Me
         </a>
       </header>
+      {showResume && createPortal(
+        <div
+          className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setShowResume(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume"
+        >
+          <div
+            className="w-full max-w-4xl h-[90vh] bg-neutral-900 border border-white/15 rounded-lg shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+              <span className="text-white text-xs font-bold uppercase tracking-widest">Resume</span>
+              <div className="flex items-center gap-2">
+                <a href={resumePdf} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white border border-white/20 rounded hover:bg-red-600 hover:border-red-600 transition-colors">Open in new tab</a>
+                <a href={resumePdf} download="Kushal_Giduturi_Resume.pdf" className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white border border-white/20 rounded hover:bg-red-600 hover:border-red-600 transition-colors">Download</a>
+                <button type="button" onClick={() => setShowResume(false)} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-widest text-white border border-white/20 rounded hover:bg-red-600 hover:border-red-600 transition-colors" aria-label="Close resume">Close</button>
+              </div>
+            </div>
+            <iframe src={resumePdf} title="Kushal Giduturi resume" className="flex-1 w-full bg-white" />
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 };
